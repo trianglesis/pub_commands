@@ -13,6 +13,12 @@ DeviceID           Caption                    Partitions Size          Model
 \\.\PHYSICALDRIVE0 AAAAAAAAAAAAAAAAAAAAAAA    1          6001172513280 BBBBBBBBBBBBBBBBBBBBBBBBB
 \\.\PHYSICALDRIVE1 AAAAAAAAAAAAAAAAAAAAAAA    1          2000396321280 BBBBBBBBBBBBBBBBBBBBBBBBB
 
+ANOTHER 2tb disk
+PS C:\Users\sanek> Get-CimInstance -Query "SELECT * from Win32_DiskDrive"
+
+DeviceID           Caption                              Partitions Size          Model
+--------           -------                              ---------- ----          -----
+\\.\PHYSICALDRIVE4 WDC WD20 SPZX-08UA7 SCSI Disk Device 1          2000396321280 WDC WD20 SPZX-08UA7 SCSI Disk Device
 ```
 
 
@@ -20,13 +26,13 @@ DeviceID           Caption                    Partitions Size          Model
 
 ```shell
 # not partitioned
-PS C:\Users\user> wsl.exe --mount \\.\PHYSICALDRIVE3
-PS C:\Users\user> wsl.exe --unmount \\.\PHYSICALDRIVE3
+PS C:\Users\user> wsl.exe --mount \\.\PHYSICALDRIVE4
+PS C:\Users\user> wsl.exe --unmount \\.\PHYSICALDRIVE4
 
 # For partitioned!
-PS C:\Users\user> wsl.exe --mount \\.\PHYSICALDRIVE3 --bare
+PS C:\Users\user> wsl.exe --mount \\.\PHYSICALDRIVE4 --bare
+PS C:\Users\user> wsl.exe --mount \\.\PHYSICALDRIVE4 --bare
 ```
-
 
 # Check
 
