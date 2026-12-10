@@ -62,6 +62,27 @@ sudo smbpasswd -a homeassistant
 
 
 ```conf
+[HA_Share_2Tb]
+    workgroup = WORKGROUP
+    netbios name = rpi5
+    server string = rpi5
+    # specify shared directory
+    path = /mnt/share/HA_Share_2Tb
+    # allow writing
+    writable = yes
+    # allow guest user (nobody)
+    guest ok = yes
+    read only = no
+    browsable = yes
+    # set permission [777] when file created
+    force create mode = 0777
+    # set permission [777] when folder created
+    force directory mode = 0777
+    public = yes
+    wins support = yes
+    local master = yes
+    preferred master = yes
+
 [HA_Share]
     workgroup = WORKGROUP
     netbios name = rpi5
@@ -87,7 +108,19 @@ sudo smbpasswd -a homeassistant
     path = /mnt/share/HA_Share_1Tb/HA_Music/Music/
     writeable = yes
     browseable = yes
-    public = no
+    # allow guest user (nobody)
+    guest ok = yes
+    read only = no
+    browsable = yes
+    # set permission [777] when file created
+    force create mode = 0777
+    # set permission [777] when folder created
+    force directory mode = 0777
+    public = yes
+    wins support = yes
+    local master = yes
+    preferred master = yes
+
 ```
 
 ```
